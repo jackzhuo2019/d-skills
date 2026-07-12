@@ -453,8 +453,8 @@ def main():
         print(f"  [OK] 标题: {title}")
         print(f"  [OK] 摘要: {digest}")
         print(f"  [OK] 正文 HTML 长度: {len(content_html)} 字符")
-        # 微信公众号 content 字段限制 2 万字符，超限会被静默截断导致格式错乱
-        MAX_CONTENT_LEN = 19000
+        # 微信公众号正文（含 HTML 标签/排版代码）整体上限约 5 万字符，超过会发布失败
+        MAX_CONTENT_LEN = 50000
         if len(content_html) > MAX_CONTENT_LEN:
             print(f"  [WARN] 正文超 {MAX_CONTENT_LEN} 字符限制（{len(content_html)}），将截断！")
             # 在最后一个完整段落处截断
